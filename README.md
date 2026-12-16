@@ -1,9 +1,12 @@
-# CS210-Final-Project
+# CS210-Final-Project: Student Database
 Aleyah Alfaro
 John Kyle Angcao
 
-To-do:
-- Project title
-- Problem statement
-- Build instructions
-- Current data structures
+## Problem Statement
+
+### Build Instructions
+
+## Current Dat Structures
+- Hash Table (For O(1) search)
+- AVL Tree (Order students by ID)
+- Priority Queue (Used as a heap to order students by grade)
