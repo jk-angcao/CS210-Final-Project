@@ -42,7 +42,7 @@ The project uses the following data structures:
    - Organizes students by GPA.
    - Allows the student with the highest GPA to be accessed first.
 3. Linked-list Queue
-   - Stores registration requests in first-in, first-out order.
+   - Stores meeting requests in first-in, first-out order.
 4. Hash table (unordered_map)
    - Stores students by using their ID number.
    - Provides O(1) student searchup.
