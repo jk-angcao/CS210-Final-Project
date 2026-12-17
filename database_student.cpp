@@ -151,7 +151,7 @@ public:
 
     void displayInOrder() const {
         if (!root) {
-            cout << "No students in the AVL tree.\n";
+            cout << "No students found.\n";
             return;
         }
         inOrder(root);
@@ -168,11 +168,64 @@ struct GPACompare {
     }
 };
 
+// Linked-list queue
+class RegistrationQueue {
+private:
+    struct Node {
+        Student student;
+        Node* next{nullptr};
+
+        explicit Node(const Student& value) : student(value) {}
+    };
+
+    Node* head{nullptr};
+    Node* tail{nullptr};
+
+public:
+    ~RegistrationQueue() {
+        while (head) {
+            Node* nodeToDelete = head;
+            head = head->next;
+            delete nodeToDelete;
+        }
+        tail = nullptr;
+    }
+
+    bool empty() const {
+        return head == nullptr;
+    }
+
+    void enqueue(const Student& student) {
+        Node* newNode = new Node(student);
+
+        if (tail) {
+            tail->next = newNode;
+        } else {
+            head = newNode;
+        }
+        tail = newNode;
+    }
+
+    const Student& front() const {
+        return head->student;
+    }
+
+    void dequeue() {
+        Node* nodeToDelete = head;
+        head = head->next;
+
+        if (!head) {
+            tail = nullptr;
+        }
+        delete nodeToDelete;
+    }
+};
+
 class StudentDatabase {
 private:
     AVLTree studentsById;
     priority_queue<Student, vector<Student>, GPACompare> gpaHeap;
-    queue<Student> registrationQueue;
+    RegistrationQueue registrationQueue;
     unordered_map<int, Student> studentsByHash;
 
 public:
@@ -213,7 +266,7 @@ public:
     }
 
     void enqueueRegistration(const Student& student) {
-        registrationQueue.push(student);
+        registrationQueue.enqueue(student);
         cout << "Student added to the registration queue.\n";
     }
 
@@ -224,7 +277,7 @@ public:
         }
         cout << "Processing registration for:\n";
         printStudent(registrationQueue.front());
-        registrationQueue.pop();
+        registrationQueue.dequeue();
     }
 };
 
@@ -270,8 +323,8 @@ void printMenu() {
          << "2. Find student by ID\n"
          << "3. Display students sorted by ID\n"
          << "4. Show highest GPA\n"
-         << "5. Add student to registration queue\n"
-         << "6. Process next registration\n"
+         << "5. Register student to meeting queue\n"
+         << "6. Process next meeting in queue\n"
          << "0. Exit\n";
 }
 
