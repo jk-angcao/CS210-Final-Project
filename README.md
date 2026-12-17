@@ -1,5 +1,5 @@
 # CS210-Final-Project: Student Database
-Aleyah Alfaro
+Aleyah Alfaro and 
 John Kyle Angcao
 
 ## Problem Statement
