@@ -2,6 +2,9 @@
 Aleyah Alfaro and 
 John Kyle Angcao
 
+AI Disclosure:
+ChatGPT was used to assist in the creation of the base code, and was used to create the test file.
+
 ## Problem Statement
 Teachers have a lot of students to keep track of. This project aims to helps organize basic student data and manage meetings between student and teacher.
 
